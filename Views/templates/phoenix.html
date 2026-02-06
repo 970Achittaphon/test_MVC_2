@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2 style="color: #e67e22;">🔥 นำเข้านกฟินิกซ์ (Phoenix)</h2>
+    <form method="POST" action="{{ url_for('pet_controller.add_phoenix') }}">
+        <div class="form-group">
+            <label>วันที่ตรวจสุขภาพ (วว/ดด/ปป):</label>
+            <input type="text" name="health_date" required placeholder="เช่น 04/02/2026">
+        </div>
+        <div class="form-group">
+            <label>จำนวนวัคซีนที่ได้รับ:</label>
+            <input type="number" name="vaccines" required min="0">
+        </div>
+        <div class="form-group">
+            <label>มีใบรับรองไฟไม่ลามหรือไม่?</label>
+            <select name="cert" required>
+                <option value="True">มี (True)</option>
+                <option value="False">ไม่มี (False)</option>
+            </select>
+        </div>
+        <button type="submit">ยืนยันการนำเข้า</button>
+    </form>
+{% endblock %}

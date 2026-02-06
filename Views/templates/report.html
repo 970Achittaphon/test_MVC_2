@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2 style="text-align: center;">📊 รายงานจำนวนสัตว์ในโรงเรียน</h2>
+    
+    <table border="1" style="width: 100%; border-collapse: collapse; margin-top: 20px; text-align: center;">
+        <tr style="background-color: #2c3e50; color: white;">
+            <th style="padding: 12px;">ประเภทสัตว์</th>
+            <th>นำเข้าสำเร็จ (ACCEPTED)</th>
+            <th>ถูกปฏิเสธ (REJECTED)</th>
+        </tr>
+        
+        {% set summary = {'Phoenix': {'A': 0, 'R': 0}, 'Dragon': {'A': 0, 'R': 0}, 'Owl': {'A': 0, 'R': 0}} %}
+        {% for p_type, status, count in report_data %}
+            {% if status == 'ACCEPTED' %}
+                {% set _ = summary[p_type].update({'A': count}) %}
+            {% else %}
+                {% set _ = summary[p_type].update({'R': count}) %}
+            {% endif %}
+        {% endfor %}
+
+        {% for p_type, counts in summary.items() %}
+        <tr>
+            <td style="padding: 10px; font-weight: bold;">{{ p_type }}</td>
+            <td style="color: #27ae60; font-weight: bold;">{{ counts['A'] }}</td>
+            <td style="color: #c0392b; font-weight: bold;">{{ counts['R'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="/" style="color: #3498db; text-decoration: none;">&larr; กลับหน้าหลัก</a>
+    </div>
+{% endblock %}

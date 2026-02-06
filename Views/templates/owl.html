@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2 style="color: #2980b9;">🦉 นำเข้านกฮูก (Owl)</h2>
+    <form method="POST" action="{{ url_for('pet_controller.add_owl') }}">
+        <div class="form-group">
+            <label>วันที่ตรวจสุขภาพ:</label>
+            <input type="text" name="health_date" required>
+        </div>
+        <div class="form-group">
+            <label>จำนวนวัคซีน:</label>
+            <input type="number" name="vaccines" required min="0">
+        </div>
+        <div class="form-group">
+            <label>ระยะทางบินได้โดยไม่ทานข้าว (km):</label>
+            <input type="number" name="distance" step="0.1" required placeholder="ต้องอย่างน้อย 100km">
+        </div>
+        <button type="submit">ยืนยันการนำเข้า</button>
+    </form>
+{% endblock %}
